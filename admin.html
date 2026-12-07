@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Painel dos noivos — Ezequias e Geisa</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css?v=20261207f" />
+    <script>
+      try {
+        if (localStorage.getItem("tema-lista-casamento") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <div class="container admin-header-inner">
+        <div class="admin-brand">
+          <h1>Ezequias e Geisa</h1>
+          <span>Painel dos noivos</span>
+        </div>
+        <div class="admin-row-actions">
+          <a class="btn btn-secondary" href="./index.html">Ver página dos convidados</a>
+          <button type="button" class="btn btn-ghost" id="btn-logout" hidden>Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tela de login (visível somente sem sessão) -->
+    <main class="container admin-login-wrap" id="admin-login-view">
+      <section class="admin-login-card" aria-labelledby="login-titulo">
+        <h2 id="login-titulo">Entrar no painel</h2>
+        <p class="section-subtitle" id="login-subtitulo">
+          Acesse com a conta Google autorizada ou com e-mail e senha cadastrados no Firebase Authentication.
+        </p>
+
+        <div class="status-banner is-info" id="demo-login-aviso" hidden style="margin-top: 1rem;">
+          Modo demonstração local ativo (<code>config.js</code> ainda sem chaves do Firebase). Você pode entrar para testar o painel usando os dados locais do navegador.
+        </div>
+
+        <div style="margin-top: 1.25rem;">
+          <button type="button" class="btn btn-secondary btn-full btn-google" id="btn-login-google">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <span>Entrar com Google</span>
+          </button>
+        </div>
+
+        <div class="login-divider" aria-hidden="true">
+          <span>ou com e-mail e senha</span>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Modo de acesso por e-mail" style="margin-bottom: 1rem;">
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-admin-entrar"
+            role="tab"
+            aria-selected="true"
+          >
+            Entrar
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-admin-cadastro"
+            role="tab"
+            aria-selected="false"
+          >
+            Primeiro acesso
+          </button>
+        </div>
+
+        <form id="form-admin-login" class="modal-body" novalidate>
+          <p class="field-hint" id="hint-primeiro-acesso" hidden>
+            Use o e-mail autorizado dos noivos para cadastrar sua senha pela primeira vez (mínimo 6 caracteres).
+          </p>
+
+          <div class="field">
+            <label class="field-label" for="admin-email">E-mail</label>
+            <input
+              id="admin-email"
+              class="input"
+              type="email"
+              autocomplete="email"
+              required
+              placeholder="seuemail@exemplo.com"
+            />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="admin-senha">Senha</label>
+            <input
+              id="admin-senha"
+              class="input"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Sua senha"
+            />
+          </div>
+
+          <div class="field" id="campo-confirmar-senha" hidden>
+            <label class="field-label" for="admin-senha-confirmar">Confirmar senha</label>
+            <input
+              id="admin-senha-confirmar"
+              class="input"
+              type="password"
+              autocomplete="new-password"
+              minlength="6"
+              placeholder="Repita a senha (mín. 6 caracteres)"
+            />
+          </div>
+
+          <div class="status-banner is-success" id="login-feedback" hidden role="status"></div>
+          <div class="status-banner is-error" id="login-erro" hidden role="alert"></div>
+
+          <button type="submit" class="btn btn-primary" id="btn-login-submit">
+            Entrar
+          </button>
+
+          <button type="button" class="btn btn-ghost btn-full" id="btn-esqueci-senha">
+            Esqueci minha senha
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Painel autenticado -->
+    <main class="container section" id="admin-dashboard-view" hidden>
+      <div class="status-banner is-info" id="demo-dashboard-aviso" hidden style="margin-bottom: 1.5rem;">
+        Você está operando no modo demonstração local. As alterações ficam salvas neste navegador até você preencher <code>CONFIG.firebase</code> em <code>config.js</code>.
+      </div>
+
+      <!-- Resumo -->
+      <section aria-label="Resumo da lista">
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span class="summary-label">Total arrecadado (confirmados)</span>
+            <strong class="summary-value" id="stat-confirmado">R$ 0,00</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Informado aguardando confirmação</span>
+            <strong class="summary-value" id="stat-informado">R$ 0,00</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Cotas preenchidas</span>
+            <strong class="summary-value" id="stat-cotas">0</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Reservas físicas feitas</span>
+            <strong class="summary-value" id="stat-reservas">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <!-- Navegação entre áreas -->
+      <nav class="admin-nav-tabs" aria-label="Seções do painel">
+        <button type="button" class="chip" data-admin-tab="pagamentos" aria-pressed="true">Pagamentos</button>
+        <button type="button" class="chip" data-admin-tab="reservas" aria-pressed="false">Reservas físicas</button>
+        <button type="button" class="chip" data-admin-tab="recados" aria-pressed="false">Recados</button>
+        <button type="button" class="chip" data-admin-tab="agradecimentos" aria-pressed="false">Agradecimentos</button>
+        <button type="button" class="chip" data-admin-tab="endereco" aria-pressed="false">Endereço de entrega</button>
+        <button type="button" class="chip" data-admin-tab="whatsapp" aria-pressed="false">Mensagem WhatsApp</button>
+      </nav>
+
+      <!-- 1. Pagamentos -->
+      <section class="admin-panel-card" id="sec-pagamentos">
+        <div class="admin-panel-head">
+          <h2>Pagamentos informados e confirmados</h2>
+        </div>
+        <div class="admin-list" id="lista-pagamentos"></div>
+        <div class="empty-state" id="empty-pagamentos" hidden>
+          <p>Nenhum pagamento registrado até o momento.</p>
+        </div>
+      </section>
+
+      <!-- 2. Reservas -->
+      <section class="admin-panel-card" id="sec-reservas" hidden>
+        <div class="admin-panel-head">
+          <h2>Reservas de itens físicos</h2>
+        </div>
+        <div class="admin-list" id="lista-reservas"></div>
+        <div class="empty-state" id="empty-reservas" hidden>
+          <p>Nenhum item físico reservado até o momento.</p>
+        </div>
+      </section>
+
+      <!-- 3. Recados -->
+      <section class="admin-panel-card" id="sec-recados" hidden>
+        <div class="admin-panel-head">
+          <h2>Moderação do mural de recados</h2>
+        </div>
+        <div class="admin-list" id="lista-recados"></div>
+        <div class="empty-state" id="empty-recados" hidden>
+          <p>Nenhum recado enviado até o momento.</p>
+        </div>
+      </section>
+
+      <!-- 4. Agradecimentos -->
+      <section class="admin-panel-card" id="sec-agradecimentos" hidden>
+        <div class="admin-panel-head">
+          <h2>Checklist de agradecimentos</h2>
+          <div class="admin-row-actions">
+            <label class="check-label">
+              <input type="checkbox" id="filtro-agradecimentos-pendentes" />
+              <span>Mostrar apenas pendentes</span>
+            </label>
+            <button type="button" class="btn btn-secondary" id="btn-exportar-csv">
+              Exportar CSV
+            </button>
+          </div>
+        </div>
+        <div class="admin-list" id="lista-agradecimentos"></div>
+        <div class="empty-state" id="empty-agradecimentos" hidden>
+          <p>Nenhum item nesta visualização.</p>
+        </div>
+      </section>
+
+      <!-- 5. Endereço de entrega -->
+      <section class="admin-panel-card" id="sec-endereco" hidden>
+        <div class="admin-panel-head">
+          <h2>Endereço de entrega dos noivos</h2>
+        </div>
+        <form id="form-endereco" class="modal-body" novalidate>
+          <div class="field">
+            <label class="field-label" for="input-endereco">
+              Endereço exibido aos convidados somente após reservarem um item físico
+            </label>
+            <textarea
+              id="input-endereco"
+              class="textarea"
+              placeholder="Rua, número, complemento, bairro, cidade/UF e CEP"
+            ></textarea>
+          </div>
+          <div class="status-banner is-success" id="endereco-feedback" hidden></div>
+          <div class="status-banner is-error" id="endereco-erro" hidden role="alert"></div>
+          <div class="modal-footer-actions">
+            <button type="submit" class="btn btn-primary" id="btn-salvar-endereco">
+              Salvar endereço
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 6. Mensagem padrão do WhatsApp -->
+      <section class="admin-panel-card" id="sec-whatsapp" hidden>
+        <div class="admin-panel-head">
+          <h2>Mensagem padrão do WhatsApp</h2>
+        </div>
+        <form id="form-whatsapp" class="modal-body" novalidate>
+          <div class="field">
+            <label class="field-label" for="input-mensagem-whatsapp">
+              Texto preenchido ao clicar em "Abrir WhatsApp" nas reservas
+            </label>
+            <textarea
+              id="input-mensagem-whatsapp"
+              class="textarea"
+              rows="4"
+              maxlength="800"
+              placeholder="Olá, {nome}! Aqui é Ezequias e Geisa..."
+            ></textarea>
+            <p class="field-hint">
+              Marcadores automáticos: <code>{nome}</code> (primeiro nome), <code>{nomeCompleto}</code> e
+              <code>{presente}</code> (nome do presente reservado).
+            </p>
+          </div>
+          <div class="gift-address-box" aria-live="polite">
+            <strong>Prévia da mensagem</strong>
+            <p id="whatsapp-preview"></p>
+          </div>
+          <div class="status-banner is-success" id="whatsapp-feedback" hidden></div>
+          <div class="status-banner is-error" id="whatsapp-erro" hidden role="alert"></div>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-secondary" id="btn-restaurar-whatsapp">
+              Restaurar padrão
+            </button>
+            <button type="submit" class="btn btn-primary" id="btn-salvar-whatsapp">
+              Salvar mensagem
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="./js/admin.js?v=20261207f"></script>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in [
+          "ogeisa605@icloud.com",
+          "ezequiasflor11@gmail.com",
+          "djofeson@gmail.com"
+        ]
+        && (
+          request.auth.token.firebase.sign_in_provider == "password"
+          || (
+            request.auth.token.firebase.sign_in_provider == "google.com"
+            && request.auth.token.email_verified == true
+          )
+        );
+    }
+
+    function validText(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function validWhatsapp(val) {
+      return val is string && val.matches('^[0-9]{10,13}$');
+    }
+
+    // 1. Trava pública de reservas (qualquer convidado autenticado pode apenas criar se ainda não existir)
+    match /reservas_publico/{itemId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && !exists(/databases/$(database)/documents/reservas_publico/$(itemId))
+        && request.resource.data.keys().hasOnly(['reservado', 'criadoEm'])
+        && request.resource.data.reservado == true;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // 2. Dados privados das reservas (WhatsApp protegido; convidado lê apenas o próprio registro por uid para exibir "Reservado por você")
+    match /reservas_privado/{itemId} {
+      allow get: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && !exists(/databases/$(database)/documents/reservas_privado/$(itemId))
+        && request.resource.data.keys().hasOnly(['itemId', 'itemNome', 'nome', 'whatsapp', 'uid', 'criadoEm', 'agradecido'])
+        && request.resource.data.itemId == itemId
+        && validText(request.resource.data.itemNome, 1, 140)
+        && validText(request.resource.data.nome, 2, 60)
+        && validWhatsapp(request.resource.data.whatsapp)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.agradecido == false;
+      allow update, delete: if isAdmin();
+    }
+
+    // 3. Vínculo do convidado anônimo que realizou reserva (libera leitura do endereço)
+    match /convidados/{uid} {
+      allow get: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['criadoEm']);
+      allow update: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['criadoEm']);
+      allow delete: if isAdmin();
+    }
+
+    // 4. Endereço de entrega (protegido: só quem reservou ou os noivos leem)
+    match /config/endereco {
+      allow read: if isAdmin()
+        || (isSignedIn() && exists(/databases/$(database)/documents/convidados/$(request.auth.uid)));
+      allow write: if isAdmin();
+    }
+
+    // 4b. Modelo de mensagem WhatsApp (somente os noivos leem e editam)
+    match /config/mensagemWhatsapp {
+      allow read, write: if isAdmin();
+    }
+
+    // 5. Pagamentos informados pelos convidados (cotas, simbólicos e Pix livre)
+    match /pagamentos/{pagamentoId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly([
+          'itemId', 'itemNome', 'valor', 'cotas', 'nome', 'metodo', 'status', 'agradecido', 'uid', 'criadoEm'
+        ])
+        && validText(request.resource.data.itemId, 1, 80)
+        && validText(request.resource.data.itemNome, 1, 140)
+        && request.resource.data.valor is number
+        && request.resource.data.valor >= 1
+        && request.resource.data.valor <= 20000
+        && request.resource.data.cotas is int
+        && request.resource.data.cotas >= 1
+        && request.resource.data.cotas <= 100
+        && validText(request.resource.data.nome, 2, 60)
+        && (request.resource.data.metodo == 'pix' || request.resource.data.metodo == 'cartao')
+        && request.resource.data.status == 'informado'
+        && request.resource.data.agradecido == false
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // 6. Progresso público das cotas (somente noivos atualizam ao confirmar pagamentos)
+    match /progresso/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 7. Mural de recados (convidado envia com aprovado: false; público lê somente aprovado: true)
+    match /recados/{recadoId} {
+      allow read: if isAdmin() || resource.data.aprovado == true;
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(['nome', 'texto', 'aprovado', 'uid', 'criadoEm'])
+        && validText(request.resource.data.nome, 2, 60)
+        && validText(request.resource.data.texto, 1, 300)
+        && request.resource.data.aprovado == false
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

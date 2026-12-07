@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Lista de presentes — Ezequias e Geisa</title>
+    <meta
+      name="description"
+      content="Lista de presentes de casamento de Ezequias e Geisa — 16 de abril de 2027."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css?v=20261207h" />
+    <script>
+      try {
+        if (localStorage.getItem("tema-lista-casamento") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <!-- Capa -->
+    <header class="cover" id="topo">
+      <div class="container cover-inner">
+        <h1 class="cover-names" id="hero-casal">Ezequias e Geisa</h1>
+
+        <div class="oval-frame">
+          <div class="oval-frame-crop">
+            <img
+              src="./assets/casal.jpg"
+              alt="Ezequias e Geisa"
+              width="1600"
+              height="1064"
+            />
+          </div>
+        </div>
+
+        <div class="cover-date-group">
+          <p class="cover-date" id="hero-data">16 de abril de 2027</p>
+          <p class="cover-time" id="hero-horario">Cerimônia às 16h30</p>
+        </div>
+
+        <div class="countdown" id="countdown" aria-label="Contagem regressiva para o casamento">
+          <div class="countdown-group" aria-hidden="true">
+            <span class="countdown-value" id="cd-dias">0</span>
+            <span class="countdown-label">dias</span>
+          </div>
+          <span class="countdown-divider" aria-hidden="true"></span>
+          <div class="countdown-group" aria-hidden="true">
+            <span class="countdown-value" id="cd-horas">0</span>
+            <span class="countdown-label">horas</span>
+          </div>
+          <span class="countdown-divider" aria-hidden="true"></span>
+          <div class="countdown-group" aria-hidden="true">
+            <span class="countdown-value" id="cd-minutos">0</span>
+            <span class="countdown-label">minutos</span>
+          </div>
+        </div>
+        <p class="countdown-today" id="countdown-today" hidden>Hoje é o grande dia!</p>
+
+        <p class="cover-welcome" id="hero-mensagem">
+          Estamos começando um novo capítulo e ter você por perto já é o nosso maior presente.
+          Se quiser nos abraçar também por aqui, preparamos esta lista com muito carinho.
+        </p>
+
+        <div class="cover-actions">
+          <a class="btn btn-primary" href="#lista-presentes">
+            Ver lista de presentes
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Faixa de informações (3 itens discretos) -->
+    <section class="info-strip" aria-label="Informações importantes da casa">
+      <div class="container">
+        <ul class="info-strip-grid">
+          <li class="info-strip-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            <div>
+              <span class="info-strip-label">Voltagem da casa</span>
+              <span id="info-voltagem">220V</span>
+            </div>
+          </li>
+          <li class="info-strip-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+            </svg>
+            <div>
+              <span class="info-strip-label">Cores dos presentes</span>
+              <span id="info-cores">Inox, preto e nude (casa branca)</span>
+            </div>
+          </li>
+          <li class="info-strip-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>
+              <span class="info-strip-label">Entrega</span>
+              <span>O endereço de entrega aparece assim que você reservar um presente.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <main>
+      <!-- Lista de presentes -->
+      <section class="section" id="lista-presentes">
+        <div class="container">
+          <div class="section-header section-header--centered">
+            <h2 class="section-title">Lista de presentes</h2>
+            <p class="section-subtitle">
+              Escolha um presente para reservar ou contribua com qualquer valor pelo Pix.
+            </p>
+          </div>
+
+          <!-- Busca, filtro de preço (quando >= 10 itens têm preço) e chips de categoria -->
+          <div class="catalog-controls">
+            <div class="controls-row controls-row--single" id="controls-row">
+              <div class="field">
+                <label class="sr-only" for="busca-presentes">Buscar presente</label>
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="busca-presentes"
+                    class="input"
+                    type="search"
+                    placeholder="Buscar presente"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="field" id="filtro-preco-wrap" hidden>
+                <label class="sr-only" for="filtro-preco">Faixa de preço</label>
+                <select id="filtro-preco" class="select" aria-label="Faixa de preço">
+                  <option value="todos">Todas as faixas</option>
+                  <option value="ate-100">Até R$ 100</option>
+                  <option value="100-500">De R$ 100 a R$ 500</option>
+                  <option value="acima-500">Acima de R$ 500</option>
+                  <option value="sem-valor">Sem valor definido</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="chips-fade-wrap">
+              <div class="chips-scroll" id="category-chips" role="group" aria-label="Filtrar por categoria"></div>
+            </div>
+
+            <div class="catalog-meta" aria-live="polite">
+              <span id="catalog-count">Carregando lista...</span>
+            </div>
+          </div>
+
+          <!-- Card compacto: Pix livre -->
+          <article class="pix-livre-card" id="pix-livre-card">
+            <div class="pix-livre-copy">
+              <h3>Pix livre</h3>
+              <p>Qualquer valor, sem taxas.</p>
+            </div>
+
+            <div class="pix-livre-presets" role="group" aria-label="Escolher valor para Pix livre">
+              <button type="button" class="pix-chip" data-pix-preset="50" aria-pressed="false">
+                <svg class="pix-chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>R$ 50</span>
+              </button>
+              <button type="button" class="pix-chip" data-pix-preset="100" aria-pressed="false">
+                <svg class="pix-chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>R$ 100</span>
+              </button>
+              <button type="button" class="pix-chip" data-pix-preset="200" aria-pressed="false">
+                <svg class="pix-chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>R$ 200</span>
+              </button>
+              <button type="button" class="pix-chip" data-pix-preset="500" aria-pressed="false">
+                <svg class="pix-chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>R$ 500</span>
+              </button>
+
+              <button type="button" class="pix-chip" id="btn-pix-outro-chip" aria-pressed="false">
+                <svg class="pix-chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>Outro valor</span>
+              </button>
+
+              <div class="pix-outro-input-wrap" id="pix-outro-wrap" hidden>
+                <span class="pix-outro-prefix" aria-hidden="true">R$</span>
+                <input
+                  id="pix-outro-input"
+                  class="pix-outro-input tabular"
+                  type="number"
+                  inputmode="decimal"
+                  min="1"
+                  max="20000"
+                  step="1"
+                  placeholder="Valor"
+                  aria-label="Outro valor para Pix livre"
+                />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary pix-livre-submit" id="btn-enviar-pix-livre" disabled>
+              Enviar Pix
+            </button>
+          </article>
+
+          <!-- Grade de itens -->
+          <div class="gift-grid" id="gift-grid">
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+          </div>
+
+          <div class="empty-state" id="catalog-empty" hidden>
+            <p>Nenhum presente encontrado. Tente outra palavra.</p>
+            <button type="button" class="btn btn-secondary" id="btn-limpar-filtros">
+              Limpar busca
+            </button>
+          </div>
+
+          <div class="catalog-sentinel" id="catalog-sentinel" aria-hidden="true" hidden></div>
+        </div>
+      </section>
+
+      <!-- Mural de recados -->
+      <section class="section mural-section" id="mural">
+        <div class="container">
+          <div class="section-header section-header--centered">
+            <h2 class="section-title">Mural de recados</h2>
+            <p class="section-subtitle">
+              Palavras de carinho deixadas por quem celebra esse momento com a gente.
+            </p>
+          </div>
+
+          <div class="mural-layout">
+            <figure class="mural-photo-card">
+              <img
+                src="./assets/casal-rodape.jpg"
+                alt="Ezequias e Geisa caminhando de mãos dadas na praia"
+                width="1600"
+                height="1064"
+                loading="lazy"
+              />
+            </figure>
+
+            <div class="mural-content">
+              <div class="mural-grid" id="mural-grid"></div>
+              <div class="empty-state" id="mural-empty">
+                <p>O primeiro recado pode ser o seu.</p>
+              </div>
+
+              <div class="mural-cta-wrap">
+                <button type="button" class="btn btn-primary" id="btn-abrir-recado">
+                  Deixar um recado
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-names">Ezequias e Geisa</span>
+        <span>Com amor, esperando você no grande dia.</span>
+        <div class="footer-links">
+          <a class="footer-admin-link" href="./admin.html">Área dos noivos</a>
+          <button type="button" class="theme-toggle-btn" id="btn-toggle-tema" aria-pressed="false">
+            Tema escuro
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal: Deixar um recado -->
+    <div
+      class="modal-backdrop"
+      id="modal-recado"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-recado-titulo"
+      hidden
+    >
+      <div class="modal-dialog modal-reserva-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-recado-titulo">Deixar um recado</h2>
+          <button type="button" class="modal-close" data-close-modal="modal-recado" aria-label="Fechar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="form-recado-direto" class="modal-body" novalidate>
+          <div class="field">
+            <label class="field-label" for="recado-direto-nome">Seu nome</label>
+            <input
+              id="recado-direto-nome"
+              class="input"
+              type="text"
+              maxlength="60"
+              required
+              autocomplete="name"
+              placeholder="Nome e sobrenome"
+            />
+            <span class="field-error" id="recado-direto-nome-erro" hidden role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="recado-direto-texto">Seu recado</label>
+            <textarea
+              id="recado-direto-texto"
+              class="textarea"
+              maxlength="300"
+              required
+              placeholder="Escreva uma mensagem especial para os noivos..."
+            ></textarea>
+            <span class="field-hint tabular" id="recado-direto-contador">0 / 300 caracteres</span>
+            <span class="field-error" id="recado-direto-texto-erro" hidden role="alert"></span>
+          </div>
+
+          <span class="field-error" id="recado-direto-erro" hidden role="alert"></span>
+
+          <button type="submit" class="btn btn-primary btn-full" id="btn-enviar-recado-direto">
+            Enviar recado
+          </button>
+        </form>
+
+        <div id="recado-direto-sucesso" class="modal-body" hidden>
+          <p class="reserva-sucesso-titulo">
+            Obrigado! Seu recado aparece aqui depois que os noivos aprovarem.
+          </p>
+          <button type="button" class="btn btn-primary btn-full" data-close-modal="modal-recado">
+            Concluir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Reserva de item físico -->
+    <div
+      class="modal-backdrop"
+      id="modal-reserva"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-reserva-titulo"
+      hidden
+    >
+      <div class="modal-dialog modal-reserva-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modal-reserva-titulo">Reservar presente</h2>
+          <button type="button" class="modal-close" data-close-modal="modal-reserva" aria-label="Fechar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tela 1: Formulário rápido -->
+        <form id="form-reserva" class="modal-body" novalidate>
+          <p class="reserva-item-linha" id="reserva-item-nome"></p>
+
+          <div class="field">
+            <label class="field-label" for="reserva-nome">Seu nome</label>
+            <input
+              id="reserva-nome"
+              class="input"
+              type="text"
+              maxlength="60"
+              required
+              autocomplete="name"
+              placeholder="Nome e sobrenome"
+            />
+            <span class="field-error" id="reserva-nome-erro" hidden role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="reserva-whatsapp">Seu WhatsApp</label>
+            <input
+              id="reserva-whatsapp"
+              class="input"
+              type="tel"
+              inputmode="tel"
+              maxlength="22"
+              required
+              autocomplete="tel"
+              placeholder="(61) 99999-9999"
+            />
+            <span class="field-error" id="reserva-whatsapp-erro" hidden role="alert"></span>
+          </div>
+
+          <span class="field-error" id="reserva-erro" hidden role="alert"></span>
+
+          <div class="reserva-form-acoes" id="reserva-form-acoes">
+            <button type="submit" class="btn btn-primary" id="btn-confirmar-reserva">
+              Reservar
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reservar-pix" hidden>
+              Fazer Pix
+            </button>
+          </div>
+
+          <p class="reserva-privacidade-linha">Seu WhatsApp é visto só pelos noivos.</p>
+        </form>
+
+        <!-- Tela 2: Confirmação e endereço -->
+        <div id="reserva-sucesso" class="modal-body" hidden>
+          <p class="reserva-sucesso-titulo" id="reserva-sucesso-titulo"></p>
+
+          <div class="gift-address-box">
+            <strong>Endereço de entrega</strong>
+            <span id="reserva-endereco-texto"></span>
+          </div>
+
+          <div class="reserva-acoes-principais">
+            <button type="button" class="btn btn-secondary" id="btn-copiar-endereco-modal">
+              Copiar endereço
+            </button>
+            <button type="button" class="btn btn-primary" data-close-modal="modal-reserva">
+              Concluir
+            </button>
+          </div>
+
+          <div class="reserva-links-secundarios">
+            <a
+              id="reserva-link-google"
+              class="reserva-link-secundario"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver no Google
+            </a>
+            <a
+              id="reserva-link-produto"
+              class="reserva-link-secundario"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              Ver produto escolhido
+            </a>
+          </div>
+        </div>
+
+        <!-- Tela 3: Item reservado por outra pessoa no momento do clique -->
+        <div id="reserva-conflito" class="modal-body" hidden>
+          <p class="reserva-conflito-texto">
+            Ops, alguém acabou de reservar este presente. Que tal escolher outro?
+          </p>
+          <button type="button" class="btn btn-primary btn-full" data-close-modal="modal-reserva">
+            Voltar à lista
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Unificado em 3 Passos (Cotas, Simbólicos e Pix Livre) -->
+    <div
+      class="modal-backdrop"
+      id="modal-presente"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-presente-titulo"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="modal-presente-titulo">Presentear</h2>
+            <p class="section-subtitle" id="presente-item-subtitulo"></p>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="modal-presente" aria-label="Fechar janela">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-steps-indicator" aria-hidden="true">
+          <span class="step-dot is-active" data-step-dot="1"></span>
+          <span class="step-dot" data-step-dot="2"></span>
+          <span class="step-dot" data-step-dot="3"></span>
+        </div>
+
+        <!-- Passo 1: Valor e nome -->
+        <form id="presente-step-1" class="modal-body" novalidate>
+          <div class="field" id="grupo-cotas" hidden>
+            <span class="field-label">Quantidade de cotas</span>
+            <div class="qty-stepper">
+              <button type="button" class="btn btn-secondary" id="btn-cota-menos" aria-label="Diminuir cotas">
+                -
+              </button>
+              <span class="qty-value" id="cota-qtd-display">1</span>
+              <button type="button" class="btn btn-secondary" id="btn-cota-mais" aria-label="Aumentar cotas">
+                +
+              </button>
+            </div>
+            <span class="field-hint" id="cota-resumo-valor"></span>
+          </div>
+
+          <div class="field" id="grupo-valor-livre" hidden>
+            <label class="field-label" for="presente-valor-input">Valor do presente (R$)</label>
+            <input
+              id="presente-valor-input"
+              class="input tabular"
+              type="number"
+              min="1"
+              max="20000"
+              step="0.01"
+              placeholder="Ex.: 100"
+            />
+          </div>
+
+          <div class="status-banner is-info" id="grupo-valor-fixo" hidden>
+            Valor selecionado: <strong class="tabular" id="presente-valor-fixo-texto"></strong>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="presente-nome-input">Seu nome</label>
+            <input
+              id="presente-nome-input"
+              class="input"
+              type="text"
+              maxlength="60"
+              required
+              autocomplete="name"
+              placeholder="Como você gostaria de assinar"
+            />
+          </div>
+
+          <div class="status-banner is-error" id="step-1-erro" hidden role="alert"></div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="modal-presente">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Ir para pagamento
+            </button>
+          </div>
+        </form>
+
+        <!-- Passo 2: Pagamento via Pix -->
+        <div id="presente-step-2" class="modal-body" hidden>
+          <div class="qr-box" id="pix-ativo-area">
+            <p class="section-subtitle" id="pix-resumo-valor"></p>
+            <div class="qr-frame" id="pix-qr-container"></div>
+            <div class="pix-code-box tabular" id="pix-copia-cola" aria-label="Código Pix copia e cola"></div>
+            <button type="button" class="btn btn-secondary" id="btn-copiar-pix">
+              Copiar código
+            </button>
+            <span class="field-hint" id="pix-copy-feedback" aria-live="polite"></span>
+          </div>
+
+          <div class="status-banner is-info" id="pix-desativado-area" hidden>
+            Pagamento via Pix indisponível no momento. Por favor, avise os noivos.
+          </div>
+
+          <div class="status-banner is-error" id="step-2-erro-pix" hidden role="alert"></div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" id="btn-voltar-step-1-pix">
+              Voltar
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-ja-fiz-pix">
+              Já fiz o Pix
+            </button>
+          </div>
+        </div>
+
+        <!-- Passo 3: Recado para o mural -->
+        <form id="presente-step-3" class="modal-body" hidden novalidate>
+          <div class="status-banner is-success">
+            Pagamento registrado! Assim que os noivos confirmarem no painel, ele entra para o total da lista.
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="recado-texto">Deixe um recado para Ezequias e Geisa</label>
+            <textarea
+              id="recado-texto"
+              class="textarea"
+              maxlength="300"
+              placeholder="Escreva uma mensagem especial para os noivos..."
+            ></textarea>
+            <span class="field-hint tabular" id="recado-contador">0 / 300 caracteres</span>
+          </div>
+
+          <p class="privacy-note">
+            Seu recado aparece no mural depois que os noivos aprovarem.
+          </p>
+
+          <div class="status-banner is-error" id="step-3-erro" hidden role="alert"></div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" id="btn-agora-nao-recado">
+              Agora não
+            </button>
+            <button type="submit" class="btn btn-primary" id="btn-enviar-recado">
+              Enviar recado
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js?v=20261207h"></script>
+  </body>
+</html>
